@@ -8,11 +8,11 @@
 
 ## Project Overview
 
-Fieldwork UI is a collection of five independent frontend studies supported by a responsive project index. The visual edition gives each interface its own typography, palette, graphics and layout direction. It demonstrates interface composition, visual hierarchy, component states and native browser interactions without a frontend framework or build step.
+Fieldwork UI is a collection of five independent frontend studies supported by a responsive project index. This edition uses an editorial exhibition homepage, a campaign-led business site, a revenue-focused analytics workspace, an object-led storefront, a centered authentication experience and a navigable component library. Each has a distinct visual identity and responsive composition. It demonstrates interface composition, visual hierarchy, component states and native browser interactions without a frontend framework or build step.
 
 ## Interface Gallery
 
-<a href="screenshots/index.png"><img src="screenshots/index.png" alt="Fieldwork UI collection homepage" width="100%"></a>
+<a href="screenshots/index.png"><img src="screenshots/thumbs/index.jpg" alt="Fieldwork UI collection homepage" width="100%"></a>
 
 <table>
 <tr>
@@ -50,7 +50,7 @@ Mobile previews: [Collection](screenshots/index-mobile.png) · [Business](screen
 - CSS Grid, Flexbox, custom properties and responsive breakpoints.
 - Native JavaScript event handling and state updates.
 - Visible focus indicators, keyboard navigation and reduced-motion support.
-- Local SVG illustrations and dependency-free assets.
+- Original AI-generated photographic product concepts, local SVG brand graphics and lightweight assets.
 
 ## Repository Structure
 
@@ -73,7 +73,7 @@ cd frontend-ui-collection
 python -m http.server 8765
 ```
 
-Visit `http://localhost:8765`. No npm packages, database, API keys or compilation are required to run the interfaces. The optional browser tests require Python and Playwright with Chromium.
+Visit `http://localhost:8765`. No npm packages, database, API keys or compilation are required to run the interfaces. Lato and Noto Serif Display are optional online enhancements requested after initial page load; local/system fallbacks are used immediately and remain available offline. The optional browser tests require Python and Playwright with Chromium.
 
 ### GitHub Pages
 
@@ -81,7 +81,7 @@ In the repository, open **Settings → Pages**. Select **Deploy from a branch**,
 
 ## Project Scope
 
-These are fictional, client-side portfolio demonstrations. The forms do not send messages or authenticate accounts; the cart does not process payments. Dashboard figures and product illustrations are sample content. Backend integration and a formal accessibility audit are outside the scope of this collection.
+These are fictional, client-side portfolio demonstrations. The forms do not send messages or authenticate accounts; the cart does not process payments. Dashboard figures and product AI-generated product photographs and illustrations are sample content. Backend integration and a formal accessibility audit are outside the scope of this collection.
 
 ---
 

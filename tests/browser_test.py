@@ -12,6 +12,8 @@ OFFLINE=os.environ.get('INLINE_TEST')=='1'
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None,args=['--no-sandbox'])
     page=browser.new_page(viewport={'width':1440,'height':1000},device_scale_factor=1,reduced_motion='reduce')
+    if OFFLINE: page.route('https://fonts.googleapis.com/**',lambda route:route.abort())
+    if OFFLINE: page.route('https://fonts.gstatic.com/**',lambda route:route.abort())
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
     def load(path):
@@ -26,7 +28,7 @@ with sync_playwright() as p:
         page.set_content(html,wait_until='load')
         page.add_script_tag(content=(ROOT/'assets/app.js').read_text())
     names=['index','business','dashboard','shop','auth','components']
-    for width,height in [(1440,1000),(390,844),(320,800)]:
+    for width,height in [(1440,1000),(1024,768),(768,1024),(390,844),(320,800)]:
         page.set_viewport_size({'width':width,'height':height})
         for name in names:
             path='index.html' if name=='index' else f'demos/{name}.html'
@@ -52,5 +54,5 @@ with sync_playwright() as p:
     load('demos/components.html');page.get_by_role('button',name='Show notification').click();assert page.locator('#notice').is_visible();page.get_by_role('button',name='Open dialog').click();assert page.locator('dialog').is_visible();page.keyboard.press('Escape');assert not page.locator('dialog').is_visible();page.get_by_role('tab',name='Overview').focus();page.keyboard.press('ArrowRight');assert page.locator('#details-panel').is_visible();page.get_by_text('What is this collection?',exact=True).click();assert page.locator('details[open]').count()==1;page.get_by_role('switch',name='Weekly summary').check();assert 'enabled' in page.locator('#switch-status').inner_text();page.get_by_role('button',name='Toggle dark theme').click();assert page.locator('body').evaluate("e=>e.classList.contains('dark')")
     page.set_viewport_size({'width':390,'height':844});load('demos/business.html');page.get_by_role('button',name='Toggle menu').click();assert page.locator('#biz-menu').is_visible();page.get_by_role('link',name='Contact',exact=True).click();assert not page.locator('#biz-menu').is_visible();page.fill('#contact-name','Sample User');page.fill('#contact-email','sample@example.test');page.fill('#contact-message','Example enquiry');page.get_by_role('button',name='Submit demo enquiry').click();assert 'No message was sent' in page.locator('.form-status').inner_text()
     assert not errors,errors
-    print('PASS: six pages at three viewport widths; image loads; filters, cart, dashboard, auth, forms, dialogs, tabs, switches, theme and mobile navigation; no page errors.')
+    print('PASS: six pages at five viewport widths; image loads; filters, cart, dashboard, auth, forms, dialogs, tabs, switches, theme and mobile navigation; no page errors.')
     browser.close()
