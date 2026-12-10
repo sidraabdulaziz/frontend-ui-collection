@@ -2,13 +2,13 @@
 
 <p align="center"><strong>Fieldwork UI — Interactive Interface Studies</strong></p>
 <p align="center">HTML5 · CSS3 · Vanilla JavaScript · Responsive Design</p>
-<p align="center"><a href="index.html">Collection source</a> · <a href="https://sidradevlab.github.io/frontend-ui-collection/">Live collection (after Pages deployment)</a></p>
+<p align="center"><a href="index.html">Collection source</a> · <a href="https://sidradevlab.github.io/frontend-ui-collection/">Live collection</a></p>
 
 ---
 
 ## Project Overview
 
-Fieldwork UI is a collection of five independent frontend studies supported by a responsive project index. It demonstrates interface composition, visual hierarchy, component states and native browser interactions without a frontend framework or build step.
+Fieldwork UI is a collection of five independent frontend studies supported by a responsive project index. The visual edition gives each interface its own typography, palette, graphics and layout direction. It demonstrates interface composition, visual hierarchy, component states and native browser interactions without a frontend framework or build step.
 
 ## Interface Gallery
 
@@ -30,6 +30,8 @@ Fieldwork UI is a collection of five independent frontend studies supported by a
 </table>
 
 Screenshots are rendered from the included HTML, CSS and JavaScript using sample data.
+
+Mobile previews: [Collection](screenshots/index-mobile.png) · [Business](screenshots/business-mobile.png) · [Dashboard](screenshots/dashboard-mobile.png) · [Storefront](screenshots/shop-mobile.png) · [Authentication](screenshots/auth-mobile.png) · [Components](screenshots/components-mobile.png).
 
 ## Interactive Features
 

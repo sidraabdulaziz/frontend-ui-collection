@@ -2,7 +2,7 @@
 Requires playwright and Chromium. No network services or real accounts are used.
 Set INLINE_TEST=1 for offline browser rendering when URL navigation is restricted.
 """
-import os, re, base64
+import os, re, base64, mimetypes
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 BASE=os.environ.get('DEMO_URL','http://127.0.0.1:8765/')
@@ -21,7 +21,7 @@ with sync_playwright() as p:
         source=ROOT/path
         html=source.read_text()
         html=re.sub(r'<(link) rel="stylesheet" href="([^"]+)">|<script defer src="([^"]+)"></script>',lambda m: '<style>'+(source.parent/m[2]).read_text()+'</style>' if m[1] else '',html)
-        html=re.sub(r'src="([^"]+\.svg)"',lambda m:'src="data:image/svg+xml;base64,'+base64.b64encode((source.parent/m[1]).read_bytes()).decode()+'"',html)
+        html=re.sub(r'src="([^"]+\.(?:svg|png|jpg))"',lambda m:'src="data:'+mimetypes.guess_type(m[1])[0]+';base64,'+base64.b64encode((source.parent/m[1]).read_bytes()).decode()+'"',html)
         page.goto('about:blank')
         page.set_content(html,wait_until='load')
         page.add_script_tag(content=(ROOT/'assets/app.js').read_text())
@@ -35,7 +35,7 @@ with sync_playwright() as p:
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(path,width,page.evaluate('document.documentElement.scrollWidth'))
             assert page.evaluate('Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)'),path
             if CAPTURE and width in (1440,390):
-                if width==1440 or name in ('index','dashboard'):
+                if True:
                     page.screenshot(path=str(ROOT/'screenshots'/f'{name}{"-mobile" if width==390 else ""}.png'),full_page=True,animations='disabled')
     page.set_viewport_size({'width':1440,'height':1000})
     load('index.html');page.get_by_role('button',name='Commerce',exact=True).click();assert page.locator('.project-card:visible').count()==1
