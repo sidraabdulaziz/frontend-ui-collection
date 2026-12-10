@@ -2,7 +2,7 @@
 
 <p align="center"><strong>Fieldwork UI — Interactive Interface Studies</strong></p>
 <p align="center">HTML5 · CSS3 · Vanilla JavaScript · Responsive Design</p>
-<p align="center"><a href="index.html">Collection source</a> · <a href="https://sidradevlab.github.io/frontend-ui-collection/">Live collection</a></p>
+<p align="center"><a href="index.html">Collection source</a> · <a href="https://sidraabdulaziz.github.io/frontend-ui-collection/">Live collection</a></p>
 
 ---
 
@@ -68,7 +68,7 @@ Mobile previews: [Collection](screenshots/index-mobile.png) · [Business](screen
 Clone the repository and open `index.html` in a browser, or serve the project locally:
 
 ```bash
-git clone https://github.com/SidraDevLab/frontend-ui-collection.git
+git clone https://github.com/sidraabdulaziz/frontend-ui-collection.git
 cd frontend-ui-collection
 python -m http.server 8765
 ```
@@ -88,4 +88,4 @@ These are fictional, client-side portfolio demonstrations. The forms do not send
 <h2 align="center">Let's Work Together</h2>
 <p align="center">PHP Development · Backend Solutions · Frontend &amp; UI/UX</p>
 <p align="center"><strong><a href="https://www.fiverr.com/s/jyo2807">Hire me on Fiverr</a> · <a href="https://www.linkedin.com/in/sidra-abdul-aziz/">Connect on LinkedIn</a></strong></p>
-<p align="center">Portfolio collection by <a href="https://github.com/SidraDevLab">Sidra DevLab</a></p>
+<p align="center">Portfolio collection by <a href="https://github.com/sidraabdulaziz">Sidra Aziz</a></p>
