@@ -73,7 +73,7 @@ cd frontend-ui-collection
 python -m http.server 8765
 ```
 
-Visit `http://localhost:8765`. No npm packages, database, API keys or compilation are required to run the interfaces. Lato and Noto Serif Display are optional online enhancements requested after initial page load; local/system fallbacks are used immediately and remain available offline. The optional browser tests require Python and Playwright with Chromium.
+Visit `http://localhost:8765`. No npm packages, database, API keys or compilation are required to run the interfaces. Lato and Noto Serif Display use installed fonts when available, with system fallbacks. Published HTML pages embed their stylesheet, script and display images to match the approved offline preview without external requests. The optional browser tests require Python and Playwright with Chromium.
 
 ### GitHub Pages
 

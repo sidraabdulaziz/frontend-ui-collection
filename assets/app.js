@@ -93,20 +93,3 @@ tabKeyboard(tabs);
 $('#notify')?.addEventListener('click', () => { $('#notice').hidden = false; });
 $('#theme-toggle')?.addEventListener('click', e => { const dark = document.body.classList.toggle('dark'); e.currentTarget.setAttribute('aria-pressed', String(dark)); e.currentTarget.setAttribute('aria-label', dark ? 'Toggle light theme' : 'Toggle dark theme'); });
 $$('[role=switch]').forEach(s => s.addEventListener('change', () => { $('#switch-status').textContent = 'Demo preference ' + (s.checked ? 'enabled.' : 'disabled.'); }));
-
-// Optional typography enhancement; never delay the initial document load.
-if (location.protocol === 'http:' || location.protocol === 'https:') {
-  const enhanceFonts = () => {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.media = 'print';
-    link.href = 'https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Noto+Serif+Display:wght@400;500;600&display=swap';
-    link.onload = () => { link.media = 'all'; };
-    link.onerror = () => link.remove();
-    document.head.append(link);
-    setTimeout(() => { if (link.media === 'print') link.remove(); }, 4500);
-  };
-  const scheduleFonts = () => setTimeout(enhanceFonts, 300);
-  if (document.readyState === 'complete') scheduleFonts();
-  else window.addEventListener('load', scheduleFonts, {once:true});
-}
